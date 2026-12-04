@@ -1,0 +1,78 @@
+/* Farlight Survey — interface styling: deep-space panels, amber instruments. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: #04060e; color: #dfe8ff;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+#game { display: block; width: 100vw; height: 100vh; }
+
+#hud {
+  position: fixed; top: 14px; left: 14px; z-index: 5;
+  background: rgba(6, 12, 28, 0.78);
+  border: 1px solid rgba(122, 168, 255, 0.45); border-radius: 8px;
+  padding: 10px 14px; min-width: 252px;
+  font-size: 14px; line-height: 1.5;
+}
+.hud-title { color: #ffc857; letter-spacing: 2px; font-weight: 700; font-size: 13px; }
+.hud-label { display: inline-block; width: 52px; color: #8fb4ff; font-size: 12px; letter-spacing: 1px; }
+.hud-hint { color: #7e90b8; font-size: 11px; line-height: 1.45; margin-top: 4px; }
+#fuel-bar {
+  display: inline-block; vertical-align: middle;
+  width: 110px; height: 10px; margin: 0 8px 0 0;
+  background: #16213f; border: 1px solid rgba(122,168,255,.5); border-radius: 5px;
+  overflow: hidden;
+}
+#fuel-fill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff9f43, #ffc857); }
+#fuel-fill.low { background: linear-gradient(90deg, #e84118, #ff6b4a); }
+#data-num, #sites-num, #clock, #fuel-num { color: #fff; font-variant-numeric: tabular-nums; }
+
+#log-panel {
+  position: fixed; top: 14px; right: 14px; z-index: 5; width: 308px;
+  max-height: calc(100vh - 240px); overflow: hidden;
+  background: rgba(6, 12, 28, 0.78);
+  border: 1px solid rgba(122, 168, 255, 0.45); border-radius: 8px;
+  padding: 10px 14px;
+}
+#log-panel h2 { margin: 0 0 6px; font-size: 12px; letter-spacing: 2px; color: #ffc857; }
+#log { list-style: none; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.45; }
+#log li { padding: 4px 0; border-top: 1px solid rgba(122,168,255,.18); color: #c9d8ff; }
+#log li:first-child { border-top: none; }
+#log li .log-time { color: #7e90b8; margin-right: 6px; font-size: 11px; }
+#log li.find b { color: #8affd1; }
+#log li.warn { color: #ffb3a0; }
+
+#banner {
+  position: fixed; left: 50%; bottom: 118px; transform: translateX(-50%); z-index: 6;
+  width: 520px; max-width: 86vw; text-align: center;
+  background: rgba(8, 18, 36, 0.92);
+  border: 1px solid #8affd1; border-radius: 10px; padding: 12px 18px;
+  transition: opacity .4s ease;
+}
+#banner.hidden, #toast.hidden, #complete-screen.hidden { display: none; }
+#banner-kind { color: #8affd1; font-size: 11px; letter-spacing: 3px; }
+#banner-title { font-size: 21px; font-weight: 700; color: #fff; margin: 2px 0; }
+#banner-text { font-size: 13.5px; color: #c9d8ff; line-height: 1.5; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 6;
+  background: rgba(40, 16, 8, 0.92); color: #ffd9a0;
+  border: 1px solid #ff9f43; border-radius: 8px; padding: 8px 16px; font-size: 13.5px;
+}
+
+#title-screen, #complete-screen {
+  position: fixed; inset: 0; z-index: 8;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(4,8,20,.12) 0%, rgba(4,8,20,.52) 78%);
+}
+#title-screen.hidden { display: none; }
+#title-screen h1, #complete-screen h1 {
+  margin: 0 0 14px; font-size: 52px; letter-spacing: 6px; color: #ffc857;
+  text-shadow: 0 0 24px rgba(255, 200, 87, .45);
+}
+.story { max-width: 620px; font-size: 16.5px; line-height: 1.65; color: #dfe8ff; margin: 6px 0; }
+.story em { color: #8affd1; font-style: normal; }
+.launch { margin-top: 20px; font-size: 17px; letter-spacing: 2px; color: #8affd1; }
+.controls-line { color: #7e90b8; font-size: 12.5px; margin-top: 8px; }
+#final-stats { font-size: 17px; color: #fff; line-height: 1.7; }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farlight Survey — chart the Veyra Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+
+<div id="hud">
+  <div class="hud-row hud-title">FARLIGHT SURVEY</div>
+  <div class="hud-row"><span class="hud-label">FUEL</span>
+    <span id="fuel-bar"><span id="fuel-fill"></span></span>
+    <span id="fuel-num">100</span></div>
+  <div class="hud-row"><span class="hud-label">DATA</span><span id="data-num">0</span></div>
+  <div class="hud-row"><span class="hud-label">SITES</span><span id="sites-num">0 / 12</span></div>
+  <div class="hud-row"><span class="hud-label">CLOCK</span><span id="clock">T+00:00</span></div>
+  <div class="hud-row hud-hint">W/&uarr; thrust &middot; A D steer &middot; S brake &middot; SHIFT boost<br>
+  E or SPACE scan &middot; click sets a waypoint &middot; wheel zooms</div>
+</div>
+
+<aside id="log-panel">
+  <h2>SURVEY LOG</h2>
+  <ul id="log"></ul>
+</aside>
+
+<div id="banner" class="hidden">
+  <div id="banner-kind">DISCOVERY</div>
+  <div id="banner-title"></div>
+  <div id="banner-text"></div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<section id="title-screen">
+  <h1>FARLIGHT SURVEY</h1>
+  <p class="story">The Veyra Reach was never charted. Twelve sites drift in the dark
+  around a restless star &mdash; dead worlds, gas giants, a silent derelict, and one
+  thing that listens back. Your ship, the <em>Kestrel-Dawn</em>, carries one tank of
+  fuel and an empty logbook.</p>
+  <p class="story">Fly out. Scan every site. Mind the fuel: scoop the gas giants,
+  dock at Farlight Anchorage, and let each discovery change your route.</p>
+  <p class="launch">Press ENTER or click to launch</p>
+  <p class="controls-line">W / &uarr; thrust &middot; A D / &larr; &rarr; steer &middot; S / &darr; brake &middot; SHIFT boost &middot;
+  E / SPACE scan &middot; mouse click = waypoint &middot; wheel = zoom &middot; R = emergency tow</p>
+</section>
+
+<section id="complete-screen" class="hidden">
+  <h1>SURVEY COMPLETE</h1>
+  <p class="story">Every site in the Veyra Reach is charted. The log goes home
+  with the <em>Kestrel-Dawn</em>, and the Reach has a map at last.</p>
+  <p id="final-stats"></p>
+  <p class="launch">Press ENTER to fly the Reach again</p>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
